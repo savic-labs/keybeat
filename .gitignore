@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+build-resources/analyzer/
+build-resources/analyzer-linux/
+*.log
+comparison.html
+preview.html
+SUMMARY.md

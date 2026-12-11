@@ -1,0 +1,46 @@
+{
+  "appId": "ca.saviclabs.keybeat",
+  "productName": "KeyBeat",
+  "copyright": "Copyright © 2026 SavicLabs",
+  "directories": {
+    "output": "dist",
+    "buildResources": "build-resources"
+  },
+  "files": [
+    "src/**/*",
+    "package.json"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "build-resources/icon.ico",
+    "artifactName": "${productName}-Setup-${version}.${ext}",
+    "extraResources": [
+      {
+        "from": "build-resources/analyzer",
+        "to": "analyzer"
+      }
+    ]
+  },
+  "linux": {
+    "target": ["AppImage"],
+    "icon": "build-resources/icon.png",
+    "extraResources": [
+      {
+        "from": "build-resources/analyzer-linux",
+        "to": "analyzer"
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "deleteAppDataOnUninstall": false,
+    "artifactName": "${productName}-Setup-${version}.${ext}"
+  }
+}

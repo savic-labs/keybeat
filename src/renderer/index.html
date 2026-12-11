@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeyBeat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Custom title bar -->
+    <header class="titlebar">
+      <div class="titlebar-brand">
+        <svg class="brand-logo" width="28" height="28" viewBox="0 0 128 128" fill="none">
+          <circle cx="64" cy="64" r="52" stroke="url(#gold-grad)" stroke-width="2.5" fill="none"/>
+          <circle cx="64" cy="64" r="44" fill="#FFFFFF"/>
+          <rect x="44" y="54" width="7" height="20" rx="3.5" fill="#060709"/>
+          <rect x="55" y="42" width="7" height="44" rx="3.5" fill="url(#gold-grad)"/>
+          <rect x="66" y="48" width="7" height="32" rx="3.5" fill="#060709"/>
+          <rect x="77" y="58" width="7" height="12" rx="3.5" fill="#060709"/>
+          <defs>
+            <linearGradient id="gold-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F5E6C4"/>
+              <stop offset="0.45" stop-color="#C9A24B"/>
+              <stop offset="1" stop-color="#8F6F2A"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">KeyBeat</span>
+          <span class="brand-sub">by SavicLabs</span>
+        </div>
+      </div>
+      <div class="titlebar-actions">
+        <button class="btn-icon" onclick="window.keybeat?.windowMinimize()" title="Minimize">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="2" y1="6" x2="10" y2="6"/>
+          </svg>
+        </button>
+        <button class="btn-icon" onclick="window.keybeat?.windowMaximize()" title="Maximize">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="2" width="8" height="8" rx="1"/>
+          </svg>
+        </button>
+        <button class="btn-icon btn-close" onclick="window.keybeat?.windowClose()" title="Close">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="2" y1="2" x2="10" y2="10"/>
+            <line x1="10" y1="2" x2="2" y2="10"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main workspace -->
+    <main class="workspace">
+      <!-- Empty state / Drop zone -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+        </div>
+        <h2 class="empty-title">Start your session</h2>
+        <p class="empty-desc">Drop audio files or click below to begin analysis</p>
+        <button class="btn-primary" onclick="selectFiles()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Add Audio Files
+        </button>
+      </div>
+
+      <!-- Results toolbar -->
+      <div class="results-bar" id="resultsBar" style="display: none;">
+        <span class="results-count" id="resultsCount"></span>
+        <button class="btn-ghost" id="exportCsvBtn" onclick="exportCsv()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Export CSV
+        </button>
+      </div>
+
+      <!-- File list -->
+      <div class="file-grid" id="fileGrid" style="display: none;"></div>
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
