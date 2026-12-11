@@ -1,0 +1,22 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+torch = "==2.2.2"
+torchaudio = "==2.2.2"
+librosa = "*"
+numpy = "<2.0"
+tqdm = "*"
+av = "*"
+
+[dev-packages]
+pyinstaller = "*"
+psutil = "*"
+pywin32-ctypes = "*"
+pefile = {version = "*", markers = "sys_platform == 'win32'"}
+macholib = "*"
+
+[requires]
+python_version = "3.12"

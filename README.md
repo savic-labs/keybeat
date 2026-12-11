@@ -21,14 +21,17 @@ subprocess. The shell sends `{"id","path"}` requests over stdin; the analyzer re
 results carrying the detected key, BPM, and confidence. The analyzer ships as an extra
 resource inside the packaged app.
 
-The key-detection model and analyzer server originate from OpenKeyScan (MIT, Alexander Sommer);
-the vendored, modified server is in `analyzer-source/`. Component list: THIRD-PARTY-LICENSES.md.
+The key-detection model and analyzer server originate from OpenKeyScan (MIT, Alexander Sommer)
+via the rekordcloud fork. The complete analyzer source is vendored under `analyzer/`, modified
+only for packaging and the frozen-bundle fixes noted in its header. Component list:
+THIRD-PARTY-LICENSES.md.
 
 ## Building
 
 The frozen analyzer bundle (PyInstaller onedir) is not committed to this repo. Build it from the
-analyzer repository's PyInstaller spec using the vendored server in `analyzer-source/`, then
-place the result at:
+PyInstaller spec in `analyzer/` — Windows via `analyzer/build.bat`, Linux via
+`analyzer/build-linux-x64.sh` (runs PyInstaller inside an x64 Debian container) — then place the
+result at:
 
 - Windows: `build-resources/analyzer/`
 - Linux: `build-resources/analyzer-linux/`

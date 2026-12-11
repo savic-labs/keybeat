@@ -7,3 +7,6 @@ build-resources/analyzer-linux/
 comparison.html
 preview.html
 SUMMARY.md
+analyzer/venv/
+analyzer/build/
+analyzer/dist/
